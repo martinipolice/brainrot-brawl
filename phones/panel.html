@@ -1,0 +1,16 @@
+<div class="ports">
+  <button class="btn" id="devices" aria-haspopup="dialog">Phone controls</button>
+  <span id="port0"></span><span id="port1"></span>
+</div>
+<dialog id="phones" aria-labelledby="pairTitle">
+  <h2 id="pairTitle">Phone controls</h2>
+  <p>Controller+ runs on this computer. Pair only on trusted Wi-Fi. Names and controls travel unencrypted over your network. No internet needed.</p>
+  <p id="pairStatus" role="status"></p>
+  <div id="invite" hidden>
+    <img width="264" height="264" alt="Scan to join this game">
+    <p>Scan with your phone camera. Open the <a target="_blank" rel="noopener noreferrer">controller link</a> in a browser and tap Skip or use a nickname. Choose a free seat here and press Done.</p>
+  </div>
+  <div id="rosterPads"></div>
+  <p>P1 plays every mode. P2 waits for 2 Players. Unassigned seats keep their keys. Press a button on a standard gamepad to show it here.</p>
+  <div class="pairActions"><button class="btn" id="connect">Open on Wi-Fi</button><button class="btn" id="done">Done</button></div>
+</dialog>

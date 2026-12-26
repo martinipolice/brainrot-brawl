@@ -1,0 +1,23 @@
+.ports,.pairActions,#rosterPads>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ports{font:bold 16px var(--display);gap:clamp(12px,2vw,24px)}
+.ports span{font-size:clamp(11px,1.5vw,16px)}
+.ports .btn,#phones .btn{font-size:13px;font-weight:bold}
+#port0{color:var(--p1)}#port1{color:var(--p2)}
+#devices,#connect{color:var(--accent);border-color:currentColor}
+#phones{width:min(460px,80vw);color:var(--fg);background:var(--cab);border:4px solid var(--line);padding:20px;box-shadow:8px 8px #000}
+#phones::backdrop{background:#080510bf}
+#phones h2{font:16px/1.5 var(--display);color:var(--accent);margin:0;text-transform:uppercase}
+#phones p{font-size:15px;line-height:1.4;margin:12px 0}
+#phones a{color:var(--p1)}
+#pairStatus{font-weight:bold}
+#invite{text-align:center}
+@media (min-width:640px) and (max-height:825px){#invite{display:flex;gap:16px;align-items:center;text-align:left}#phones #invite img{max-width:50%}}
+#invite img{background:white;padding:12px;max-width:85%;height:auto}
+#rosterPads>div{margin:12px 0;padding:12px;background:var(--bg)}
+#rosterPads b{margin-right:auto}
+#rosterPads button{font:inherit;color:var(--fg);background:var(--panel);padding:8px;border:2px solid var(--line);cursor:pointer;min-height:44px}
+#rosterPads button:hover{border-color:var(--accent)}
+.pairActions{justify-content:space-between}
+body.arena .ports{position:fixed;top:0;left:0;z-index:21}
+body.arena .ports span{display:none}
+body.arena:has(#pPause[hidden]):has(#pResult[hidden]) .ports{display:none}
