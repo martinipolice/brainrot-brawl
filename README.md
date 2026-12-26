@@ -75,6 +75,26 @@ python -m http.server 8000
 
 Then open http://localhost:8000. Any static server works. Settings and the hi-score are saved in the browser's `localStorage`.
 
+### Optional phone controls on a shared screen
+
+The normal game above still needs no dependencies or build. For a shared monitor, you can run a separate [Controller+](https://github.com/controller-plus/sdk/tree/35e3a4132e9a8eced61333e1b179463ba9e55c09) launcher with Node 22+ and a trusted external SDK checkout. From the game folder, set up the SDK **next to** the game once:
+
+```bash
+git clone --depth 1 --branch v0.40.5 https://github.com/controller-plus/sdk.git ../sdk
+(cd ../sdk && test "$(git rev-parse HEAD)" = 35e3a4132e9a8eced61333e1b179463ba9e55c09 && npm ci --omit=dev --ignore-scripts --no-audit --no-fund)
+```
+
+Run `node phones/serve.mjs ../sdk 192.168.1.23`, replacing the example with **this computer's private Wi-Fi IPv4 address**. Open http://127.0.0.1:8420 on the computer.
+
+1. Choose **Phone controls → Open on Wi-Fi**. On the same trusted Wi-Fi, scan the code on the computer with your phone camera. Open it in a browser and tap **Skip** or use a nickname. No account or app needed.
+2. Match the phone number, choose **Use P1** or **Use P2** on the computer, then **Done**. P1 plays Arcade and Versus CPU. For **2 Players**, pair both phones or leave either side on its keys. You can also press a button on a standard gamepad and assign it here.
+3. Tap Start on the phone. Move through menus with the d-pad. Pick your fighter and, in Versus CPU, your opponent. Slide for diagonals, double-tap to dash, hold down or back to guard. Light, Heavy and Special also skip intros. Ultimate needs full SUPER. Start pauses or resumes. On a pad use the bottom, right, left and top buttons respectively for the four attacks.
+4. A drop pauses play and keeps the seat for five minutes. Return in the same browser tab, lift your fingers and resume. Reopen **Phone controls** to change devices. **Use keys** frees a side, **Remove** frees a phone slot and changes the code. **Disconnect phones**, Exit or closing the game tab stops pairing. Stop the launcher with Ctrl+C.
+
+Only **Open on Wi-Fi** loads the external SDK's Node host and its installed dependencies and starts the local HTTP/WebSocket controller service on port 8421. The game stays on loopback. The phone loads the SDK browser controller from the computer. The helper disables its usage counter and omits the game's web fonts. No public relay or short-code service is used. Keep the QR private. Nicknames, session tickets, controller status, inputs and private button layouts travel unencrypted on the LAN. The SDK shares a roster with joined phones. The fight runs on the computer. Keep the [SDK license and notices](https://github.com/controller-plus/sdk/blob/35e3a4132e9a8eced61333e1b179463ba9e55c09/LICENSE.md) with the separate checkout.
+
+For a local check, use `127.0.0.1` in place of the Wi-Fi address. With the launcher running and Chromium or Chrome installed, run `node phones/test.mjs ../sdk` in another terminal. This runs the self-check and uses two simulated phone browsers. Use the ordinary static server to play without the launcher.
+
 ## Project structure
 `index.html` loads `js/main.js` as an ES module, and that module imports everything else.
 
